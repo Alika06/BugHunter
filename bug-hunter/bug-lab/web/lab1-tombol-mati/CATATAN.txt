@@ -1,0 +1,7 @@
+Lab 1: Tombol Mati
+
+Gejala : Tombol +1 Poin diklik, tetapi skor tidak pernah naik.
+Coba   : Klik tombol di preview. Skor harus bertambah.
+
+Penyebab & pelajaran:
+getElementById("tambah") mencari id yang tidak ada (id aslinya btn-tambah), sehingga hasilnya null. Baris berikutnya memanggil .addEventListener pada null dan skrip berhenti total. Selalu baca pesan error di Console (F12) dari atas: baris pertama biasanya penyebab utamanya.

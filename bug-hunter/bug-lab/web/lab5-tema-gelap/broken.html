@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Lab 5 - Mode Gelap</title>
+  <style>
+    body { font-family: sans-serif; padding: 24px; background: #ffffff; color: #111827; transition: 0.4s; }
+    body.gelap { background: #111827; color: #f9fafb; }
+  </style>
+</head>
+<body>
+  <h2>Halo, Developer!</h2>
+  <button id="ganti">Ganti tema</button>
+
+  <script>
+    document.getElementById("ganti").onclick = function () {
+      document.body.classList.toggle("gelp");
+    };
+  </script>
+</body>
+</html>

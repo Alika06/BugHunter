@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Lab 4 - Kalkulator</title>
+</head>
+<body>
+  <input id="a" value="2" size="4"> +
+  <input id="b" value="3" size="4">
+  <button id="hitung">Hitung</button>
+  <h2 id="hasil">Hasil: ?</h2>
+
+  <script>
+    document.getElementById("hitung").onclick = function () {
+      const a = document.getElementById("a").value;
+      const b = document.getElementById("b").value;
+      const total = Number(a) + Number(b);
+      document.getElementById("hasil").textContent = "Hasil: " + total;
+    };
+  </script>
+</body>
+</html>

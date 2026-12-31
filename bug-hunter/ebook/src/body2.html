@@ -1,0 +1,401 @@
+<!-- ============ BAB 6 ============ -->
+<section class="chapter" id="bab-6" data-title="Suara: bunyi dari rumus" data-sum="Semua suara game dibuat dari kode. Tanpa file mp3, tanpa unduhan.">
+<div class="page">
+  <p class="lead">Ketika kamu menjawab benar, terdengar empat nada naik. Menjawab salah, nada meluncur turun. Semuanya lahir dari <b>rumus</b> lewat <b>Web Audio API</b>, fitur bawaan browser. Kamu bisa mengubah setiap nada semaumu, dan ukuran game tetap kecil.</p>
+
+  <h3>Suara itu getaran</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Sifat suara</th><th>Diatur oleh</th><th>Terdengar sebagai</th></tr></thead>
+    <tbody>
+      <tr><td><b>Frekuensi</b> (Hz)</td><td>Berapa kali bergetar per detik</td><td>Tinggi-rendah nada. 220 Hz berat, 1046 Hz melengking.</td></tr>
+      <tr><td><b>Amplitudo</b></td><td>Besar getaran (volume)</td><td>Keras atau pelan.</td></tr>
+      <tr><td><b>Bentuk gelombang</b></td><td><code>sine</code>, <code>triangle</code>, <code>square</code>, <code>sawtooth</code></td><td>"Warna" bunyi: lembut, tumpul, khas 8-bit, atau kasar.</td></tr>
+      <tr><td><b>Amplop</b></td><td>Perubahan volume dari waktu ke waktu</td><td>"Ting" (cepat hilang) atau "tiiit" (bertahan).</td></tr>
+    </tbody></table></div>
+
+  <h3>Rantai suara</h3>
+  <figure class="figure">
+    <svg viewBox="0 0 800 190" role="img" aria-label="Oscillator ke Gain ke speaker">
+      <defs><path id="a1" d="M200 95 H300"/><path id="a2" d="M500 95 H600"/></defs>
+      <g class="svg-t" font-size="16" text-anchor="middle">
+        <rect class="flow-box" x="20" y="55" width="180" height="80" rx="14"/><text x="110" y="90">Oscillator</text><text class="svg-s" x="110" y="112" font-size="12">membuat gelombang nada</text>
+        <rect class="flow-box dark" x="310" y="55" width="190" height="80" rx="14"/><text x="405" y="90" fill="#fff">Gain</text><text class="svg-s" x="405" y="112" font-size="12" fill="#a7b9ee">tombol volume + amplop</text>
+        <rect class="flow-box" x="600" y="55" width="180" height="80" rx="14"/><text x="690" y="90">Speaker</text><text class="svg-s" x="690" y="112" font-size="12">bus.sfx &#8594; ctx.destination</text>
+      </g>
+      <g class="flow-line"><use href="#a1"/><use href="#a2"/></g>
+      <path d="M40 160 q 20 -30 40 0 t 40 0 t 40 0" fill="none" stroke="#3a56b4" stroke-width="3"><animate attributeName="stroke-dashoffset" values="0;-160" dur="2s" repeatCount="indefinite"/></path>
+      <path d="M330 160 q 20 -30 40 0 t 40 0 t 40 0" fill="none" stroke="#c99a00" stroke-width="3" stroke-dasharray="100 30" opacity=".9"><animate attributeName="stroke-dashoffset" values="0;-130" dur="1.5s" repeatCount="indefinite"/></path>
+      <g fill="#ffd23f" stroke="#0d1b4c" stroke-width="2"><circle r="6"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#a1"/></animateMotion></circle><circle r="6"><animateMotion dur="1.4s" begin=".5s" repeatCount="indefinite"><mpath href="#a2"/></animateMotion></circle></g>
+    </svg>
+    <figcaption>Oscillator menghasilkan gelombang, Gain mengatur kerasnya dari waktu ke waktu, lalu suara keluar ke speaker. Setiap "ting" di game adalah rantai kecil ini.</figcaption>
+  </figure>
+
+  <h3>Satu nada dari nol</h3>
+  <div class="walk" data-walk="tone"></div>
+
+  <h3>Studio Suara</h3>
+  <p>Rancang nadamu sendiri. Ubah pengaturan, tekan <b>Mainkan</b>, dan lihat kode yang dihasilkan. Kode itu bisa langsung ditempel ke <code>sound.js</code>.</p>
+  <div class="demo" id="studio">
+    <h4>Studio Suara</h4>
+    <div class="hint">Yang berbunyi adalah fungsi <code>tone()</code> asli dari game.</div>
+    <canvas class="wave" aria-label="Bentuk gelombang" role="img"></canvas>
+    <div class="controls">
+      <label>Gelombang <select id="st-type"><option>sine</option><option selected>square</option><option>triangle</option><option>sawtooth</option></select></label>
+      <label>Frekuensi <input type="range" id="st-freq" min="80" max="1500" value="440"> <b id="st-freq-v"></b></label>
+      <label>Meluncur ke <input type="range" id="st-to" min="0" max="1500" value="0"> <b id="st-to-v"></b></label>
+      <label>Durasi <input type="range" id="st-dur" min="40" max="900" value="250"> <b id="st-dur-v"></b></label>
+      <label>Volume <input type="range" id="st-vol" min="5" max="50" value="25"> <b id="st-vol-v"></b></label>
+      <button class="chip-btn" id="st-play" type="button">Mainkan</button>
+    </div>
+    <div class="readout" id="st-out"></div>
+    <h4 style="margin-top:18px">Piano satu oktaf</h4>
+    <div class="hint">Memakai gelombang dan durasi di atas. Menekan tuts juga mengubah frekuensi.</div>
+    <div class="keys"></div>
+    <h4 style="margin-top:18px">Efek asli dari game</h4>
+    <div class="controls">
+      <button class="chip-btn" data-sfx="correct" type="button">Benar</button>
+      <button class="chip-btn" data-sfx="wrong" type="button">Salah</button>
+      <button class="chip-btn" data-sfx="squash" type="button">Squash</button>
+      <button class="chip-btn" data-sfx="combo" data-arg="3" type="button">Kombo 3</button>
+      <button class="chip-btn" data-sfx="combo" data-arg="8" type="button">Kombo 8</button>
+      <button class="chip-btn" data-sfx="scan" type="button">Scan</button>
+      <button class="chip-btn" data-sfx="fix" type="button">Fix</button>
+      <button class="chip-btn" data-sfx="error" type="button">Error</button>
+      <button class="chip-btn" data-sfx="win" type="button">Menang</button>
+      <button class="chip-btn" data-sfx="lose" type="button">Kalah</button>
+      <button class="chip-btn" id="st-music" type="button">Putar musik latar</button>
+    </div>
+  </div>
+
+  <h3>Dari mana angka frekuensi berasal?</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Nada</th><th>C4</th><th>E4</th><th>G4</th><th>A4</th><th>C5</th><th>C6</th></tr></thead>
+    <tbody><tr><td>Frekuensi (Hz)</td><td>261,63</td><td>329,63</td><td>392,00</td><td>440,00</td><td>523,25</td><td>1046,50</td></tr></tbody></table></div>
+  <p>Naik satu <b>semitone</b> (satu tuts piano) berarti mengalikan frekuensi dengan 2<sup>1/12</sup>. Naik satu <b>oktaf</b> (12 semitone) berarti dikali dua. Rumus umumnya: <code>frekuensi = 440 x 2^(n/12)</code>, dengan <code>n</code> jumlah semitone dari A4. Efek kombo di game memakai rumus ini agar makin tinggi kombo, makin tinggi nadanya.</p>
+  <div class="check" data-check="hz"></div>
+  <div class="check" data-check="env"></div>
+
+  <h3>Resep efek suara</h3>
+  <div class="walk" data-walk="sfx"></div>
+
+  <h3>Musik latar: arpeggio yang berputar</h3>
+  <p>Musik latar hanyalah nada pendek yang dijadwalkan berulang oleh <code>setInterval</code>. Delapan nada arpeggio dalam tangga nada A minor dimainkan bergiliran, dengan nada bass setiap empat langkah. Hasilnya melodi 8-bit yang tak pernah habis dan kecil sekali ukurannya.</p>
+  <script type="text/plain" data-code data-lang="js" data-cap="web/js/sound.js (disederhanakan)">
+const ARP  = [220, 261.63, 329.63, 392, 329.63, 261.63, 293.66, 349.23];
+const BASS = [110, 110, 87.31, 98];
+
+function musicStep() {
+  const s = step++;
+  tone({ freq: ARP[s % 8], dur: 0.16, type: 'square', vol: 0.03, kind: 'music' });
+  if (s % 4 === 0) tone({ freq: BASS[(s / 4) % 4 | 0], dur: 0.5, type: 'triangle', vol: 0.07, kind: 'music' });
+}
+musicTimer = setInterval(musicStep, 190);   // satu langkah tiap 190 ms
+  </script>
+  <p>Perhatikan volumenya sangat kecil (<code>0.03</code>) dan memakai jalur terpisah (<code>kind: 'music'</code>), sehingga efek suara selalu lebih jelas daripada musik dan keduanya bisa dimatikan sendiri-sendiri.</p>
+
+  <h3>Aturan browser: suara harus "dibuka kuncinya"</h3>
+  <p>Browser melarang halaman berbunyi sebelum pengguna menyentuhnya, supaya situs tidak mengagetkan dengan suara sendiri. Solusinya di <code>game.js</code>:</p>
+  <script type="text/plain" data-code data-lang="js" data-cap="web/js/game.js">
+const unlockOnce = () => Sound.unlock();
+document.addEventListener('pointerdown', unlockOnce, { once: true });
+document.addEventListener('keydown', unlockOnce, { once: true });
+  </script>
+  <p>Sentuhan atau tombol pertama membuat <code>AudioContext</code>, dan <code>{ once: true }</code> memastikan pendengar ini hanya jalan sekali. Pengaturan suara (nyala/mati) disimpan di <code>localStorage</code>, jadi pilihanmu diingat.</p>
+  <div class="note idea"><b>Etika suara</b><p>Sediakan selalu tombol untuk mematikan suara, jangan memutar musik otomatis, dan jaga efek tetap pendek serta tidak terlalu keras. Game yang enak didengar adalah game yang bisa dimatikan suaranya.</p></div>
+
+  <h3>Suara di Python</h3>
+  <p>Terminal tidak punya Web Audio, tetapi ada cara sederhana:</p>
+  <div class="walk" data-walk="py_suara"></div>
+  <div class="note try"><b>Coba sendiri</b><p>Buka Studio Suara, buat melodi lima nada favoritmu, lalu tempel ke efek <code>correct</code> di <code>sound.js</code>. Untuk Python, ubah daftar <code>"benar"</code> di <code>suara.py</code> dengan pasangan (Hz, ms) yang sama.</p></div>
+</div>
+</section>
+
+<!-- ============ BAB 7 ============ -->
+<section class="chapter" id="bab-7" data-title="Gerakan: animasi dari dasar sampai wow" data-sum="Tiga tingkat animasi, dan bagaimana game ini menggabungkannya.">
+<div class="page">
+  <p class="lead">Animasi yang baik bukan hiasan: ia <b>memberi tahu</b> pemain apa yang baru saja terjadi. Layar bergetar berarti salah, ledakan hijau berarti benar, angka yang berputar berarti skor bertambah. Game ini memakai tiga tingkat teknik.</p>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th>Tingkat</th><th>Teknik</th><th>Cocok untuk</th><th>Contoh di game</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><code>transition</code> CSS</td><td>Perubahan dari A ke B saat keadaan berubah</td><td>Tombol naik saat di-hover, ikon nyawa mengecil</td></tr>
+      <tr><td>2</td><td><code>@keyframes</code> CSS</td><td>Rangkaian pose yang tetap</td><td>Glitch, shake, maskot bersorak, garis pemindai</td></tr>
+      <tr><td>3</td><td>JavaScript: <code>element.animate()</code>, <code>requestAnimationFrame</code></td><td>Gerak yang bergantung data atau acak</td><td>Ledakan partikel, skor berputar naik, kartu miring 3D</td></tr>
+    </tbody></table></div>
+
+  <h3>Katalog gerakan di game</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Efek</th><th>Muncul saat</th><th>Dibuat dengan</th></tr></thead>
+    <tbody>
+      <tr><td>Shake + glitch</td><td>Jawaban salah</td><td><code>@keyframes</code> + <code>playClass()</code></td></tr>
+      <tr><td>Ledakan partikel</td><td>Jawaban benar, serangga terlindas</td><td><code>burst()</code> (Web Animations API)</td></tr>
+      <tr><td>Kilat tepi layar</td><td>Benar (hijau) / salah (merah)</td><td><code>flash()</code> + <code>box-shadow inset</code></td></tr>
+      <tr><td>Banner "Kombo xN"</td><td>Kombo 3 atau lebih</td><td><code>comboBanner()</code> + <code>@keyframes banner</code></td></tr>
+      <tr><td>Skor berputar</td><td>Skor berubah</td><td><code>countUp()</code> + <code>requestAnimationFrame</code></td></tr>
+      <tr><td>Hati pecah</td><td>Nyawa hilang</td><td><code>@keyframes heart-break</code> + partikel</td></tr>
+      <tr><td>Maskot</td><td>Hampir setiap aksi</td><td><code>mascot.react()</code> + atribut <code>data-mood</code></td></tr>
+      <tr><td>Serangga terlindas</td><td>Bug tertangkap</td><td>Dua <code>@keyframes</code> berurutan</td></tr>
+      <tr><td>Kartu miring 3D</td><td>Pointer di atas kartu menu</td><td><code>pointermove</code> + <code>perspective</code></td></tr>
+      <tr><td>Garis pemindai</td><td>Menekan Perbaiki di Lab</td><td><code>@keyframes scan</code> pada <code>::after</code></td></tr>
+      <tr><td>Kertas grid bergeser</td><td>Selalu</td><td><code>background-position</code> animasi</td></tr>
+    </tbody></table></div>
+
+  <h3>Memutar ulang animasi yang sama</h3>
+  <p>Masalah klasik: animasi CSS diputar saat class dipasang. Kalau class yang sama dipasang lagi, tidak terjadi apa-apa. <code>playClass()</code> menyelesaikannya:</p>
+  <div class="walk" data-walk="playclass"></div>
+  <div class="check" data-check="reflow"></div>
+
+  <h3>Lab Gerak</h3>
+  <p>Semua tombol di bawah memanggil fungsi asli dari <code>effects.js</code>. Klik juga di sembarang tempat pada panggung untuk membuat ledakan.</p>
+  <div class="demo" id="motionlab">
+    <h4>Lab Gerak</h4>
+    <div class="hint">Klik panggung untuk membuat partikel. Suara ikut berbunyi.</div>
+    <div class="stage" style="min-height:280px;gap:14px">
+      <div class="m-target">Bug Hunter</div>
+      <div class="big-number">0</div>
+      <div class="demo-line">console.log(data.lenght);</div>
+      <div class="tilt-card">Gerakkan kursor di kartu ini</div>
+      <div class="mascot" id="mascot" data-mood="idle" aria-hidden="true"><div class="bubble" id="mascot-say"></div><svg class="mascot-bug"><use href="#bug"/></svg></div>
+    </div>
+    <div class="controls">
+      <button class="chip-btn" id="m-shake" type="button">Shake</button>
+      <button class="chip-btn" id="m-glitch" type="button">Glitch</button>
+      <button class="chip-btn" id="m-count" type="button">Skor berputar</button>
+      <button class="chip-btn" id="m-combo" type="button">Banner kombo</button>
+      <button class="chip-btn" id="m-flash" type="button">Kilat</button>
+      <button class="chip-btn" id="m-confetti" type="button">Confetti</button>
+      <button class="chip-btn" id="m-cheer" type="button">Maskot senang</button>
+      <button class="chip-btn" id="m-hurt" type="button">Maskot terluka</button>
+      <button class="chip-btn" id="m-squash" type="button">Terlindas</button>
+    </div>
+  </div>
+
+  <h3>Ledakan partikel</h3>
+  <div class="walk" data-walk="burst"></div>
+  <div class="check" data-check="waapi"></div>
+
+  <h3>Angka yang berputar</h3>
+  <div class="walk" data-walk="countup"></div>
+
+  <h3>Maskot: mesin keadaan sederhana</h3>
+  <p>Maskot punya tiga keadaan. JavaScript hanya mengganti satu atribut, dan CSS yang mengatur gerakannya. Pemisahan tugas ini membuat kode bersih: JS memutuskan <i>kapan</i>, CSS memutuskan <i>bagaimana</i>.</p>
+  <div class="walk" data-walk="mascot"></div>
+  <div class="walk" data-walk="css_mascot"></div>
+
+  <h3>Ramah untuk semua orang</h3>
+  <p>Sebagian pengguna merasa pusing terhadap gerakan berlebihan dan mengaktifkan pengaturan "kurangi animasi" di sistem operasi. Game ini menghormatinya di dua tempat:</p>
+  <script type="text/plain" data-code data-lang="css" data-cap="web/css/style.css">
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+  </script>
+  <script type="text/plain" data-code data-lang="js" data-cap="web/js/effects.js">
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ... setiap fungsi efek memeriksa: if (prefersReduced) return;
+  </script>
+  <div class="note idea"><b>Tips performa</b><p>Animasikan hanya <code>transform</code> dan <code>opacity</code> jika bisa. Keduanya dikerjakan kartu grafis dan mulus. Mengubah <code>width</code>, <code>top</code>, atau <code>left</code> berulang kali memaksa browser menghitung ulang tata letak dan bisa patah-patah. Itulah kenapa bar timer memakai <code>scaleX</code>, bukan <code>width</code>.</p></div>
+</div>
+</section>
+
+<!-- ============ BAB 8 ============ -->
+<section class="chapter" id="bab-8" data-title="Lab Bug dan cara debugging" data-sum="Lima proyek rusak, lima langkah memperbaikinya, dan cara kerja lab di balik layar.">
+<div class="page">
+  <p class="lead"><i>Debugging</i> adalah keterampilan, bukan bakat. Programmer berpengalaman tidak jarang salah; mereka hanya punya <b>cara sistematis</b> menemukan kesalahan. Bab ini mengajarkan caranya.</p>
+
+  <h3>Empat jenis bug</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Jenis</th><th>Ciri</th><th>Contoh di game</th></tr></thead>
+    <tbody>
+      <tr><td><b>Syntax</b></td><td>Program tidak mau jalan sama sekali. Pesan error jelas.</td><td><code>if skor >= 75</code> tanpa titik dua.</td></tr>
+      <tr><td><b>Runtime</b></td><td>Jalan, lalu berhenti dengan error.</td><td><code>IndexError</code>, <code>Cannot read properties of null</code>.</td></tr>
+      <tr><td><b>Logika</b></td><td>Jalan mulus tetapi hasilnya salah. Tidak ada error.</td><td>Kalkulator "2 + 3 = 23", rata-rata 193,3.</td></tr>
+      <tr><td><b>Diam-diam</b></td><td>Terutama CSS: nilai salah diabaikan tanpa peringatan.</td><td><code>display: felx</code>, animasi tidak jalan.</td></tr>
+    </tbody></table></div>
+
+  <h3>Lima langkah debugging</h3>
+  <p>Klik tiap langkah. Simpan urutan ini; ia berlaku untuk semua bahasa.</p>
+  <div class="demo" id="stepper"></div>
+
+  <h3>Lima proyek rusak, dengan pratinjau hidup</h3>
+  <p>Setiap tab menampilkan versi <span style="color:var(--red-d);font-weight:700">rusak</span> dan <span style="color:var(--green-d);font-weight:700">diperbaiki</span> berdampingan. Cobalah bermain dengan keduanya (klik tombolnya!) sebelum membaca penyebabnya.</p>
+  <div id="labtabs"></div>
+
+  <h3>Cara kerja Lab di balik layar</h3>
+  <p>Proyek mini dijalankan di dalam <code>&lt;iframe&gt;</code> yang terisolasi (atribut <code>sandbox</code>), sehingga kodenya yang rusak tidak bisa merusak game. Tetapi bagaimana game utama tahu ada error di dalam iframe? Lewat surat berantai: <b>postMessage</b>.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 800 260" role="img" aria-label="Pesan antara iframe dan halaman utama">
+      <defs><path id="m1" d="M560 90 H240"/><path id="m2" d="M240 180 H560"/></defs>
+      <g class="svg-t" font-size="16" text-anchor="middle">
+        <rect class="flow-box dark" x="20" y="40" width="220" height="180" rx="16"/><text x="130" y="80" fill="#fff">Halaman game</text><text class="svg-s" x="130" y="108" font-size="12" fill="#a7b9ee">onLabMessage()</text><text class="svg-s" x="130" y="130" font-size="12" fill="#a7b9ee">konsol palsu, glitch,</text><text class="svg-s" x="130" y="148" font-size="12" fill="#a7b9ee">bunyi error</text>
+        <rect class="flow-box" x="560" y="40" width="220" height="180" rx="16" stroke-dasharray="8 6"/><text x="670" y="80">iframe (sandbox)</text><text class="svg-s" x="670" y="108" font-size="12">proyek mini yang rusak</text><text class="svg-s" x="670" y="130" font-size="12">+ pengintai LAB_HOOK</text>
+      </g>
+      <g class="flow-line"><use href="#m1"/><use href="#m2"/></g>
+      <g class="svg-s" font-size="13" text-anchor="middle"><text x="400" y="78">{ type: 'err', msg: '...' }</text><text x="400" y="208">{ type: 'click' }</text></g>
+      <g fill="#ff6b6b" stroke="#0d1b4c" stroke-width="2"><rect x="-14" y="-9" width="28" height="18" rx="4"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#m1"/></animateMotion></rect></g>
+      <g class="pkt"><rect x="-14" y="-9" width="28" height="18" rx="4"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#m2"/></animateMotion></rect></g>
+    </svg>
+    <figcaption>Pengintai di dalam iframe menangkap error dan mengirim surat merah ke halaman utama. Halaman utama mengirim perintah "klik" (kuning) agar tombol di proyek mini ditekan otomatis.</figcaption>
+  </figure>
+  <div class="walk" data-walk="srcdoc"></div>
+  <div class="walk" data-walk="labmsg"></div>
+  <div class="walk" data-walk="fixlab"></div>
+
+  <h3>DevTools dalam lima menit</h3>
+  <p>Tekan <b>F12</b> (atau klik kanan, Inspect) di browser mana pun.</p>
+  <ul>
+    <li><b>Console</b>: pesan error dan hasil <code>console.log</code>. Baca dari atas.</li>
+    <li><b>Elements</b>: struktur HTML yang sebenarnya, plus panel <b>Styles</b>. Nilai CSS yang dicoret berarti tidak berlaku.</li>
+    <li><b>Sources</b>: pasang <i>breakpoint</i> (klik nomor baris) untuk menghentikan program dan memeriksa nilai variabel satu per satu.</li>
+    <li><b>Network</b>: melihat file apa yang berhasil atau gagal dimuat (gambar hilang, 404).</li>
+  </ul>
+  <div class="mini-hunt" data-hunt="js-typo"></div>
+  <div class="note idea"><b>Kebiasaan yang membedakan</b><p>Jangan menebak. Tambahkan <code>console.log(nilai)</code> (atau <code>print(nilai)</code> di Python) tepat sebelum baris yang dicurigai, dan <i>lihat</i> nilai sebenarnya. Sebagian besar bug selesai di titik ini.</p></div>
+</div>
+</section>
+
+<!-- ============ BAB 9 ============ -->
+<section class="chapter" id="bab-9" data-title="Python: terminal, error, dan suara" data-sum="Game versi terminal, animasi teks, dan Bug Runner yang menjalankan file rusak.">
+<div class="page">
+  <p class="lead">Python dipakai untuk dua hal di proyek ini: <b>game terminal</b> (<code>quiz_cli.py</code>) dan <b>Bug Runner</b> (<code>bug_runner.py</code>) yang menjalankan file rusak dan menampilkan errornya dengan animasi.</p>
+
+  <div class="demo">
+    <h4>Cuplikan Bug Runner</h4>
+    <div class="hint">Beginilah tampilannya di terminal (ini animasi, bukan program sungguhan).</div>
+    <div class="term" data-term="runner"></div>
+  </div>
+
+  <h3>Modul yang dipakai</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Modul</th><th>Dipakai untuk</th></tr></thead>
+    <tbody>
+      <tr><td><code>json</code></td><td>Membaca data soal dari <code>game-data.json</code>.</td></tr>
+      <tr><td><code>random</code></td><td>Mengacak soal dan pilihan (<code>random.sample</code>, <code>shuffle</code>).</td></tr>
+      <tr><td><code>pathlib</code></td><td>Menyusun path file yang jalan di Windows, Mac, dan Linux.</td></tr>
+      <tr><td><code>time</code></td><td>Jeda animasi dan mengukur lama menjawab.</td></tr>
+      <tr><td><code>re</code></td><td>Regex untuk mencari nomor baris di pesan error.</td></tr>
+      <tr><td><code>subprocess</code></td><td>Menjalankan file Python lain sebagai proses terpisah.</td></tr>
+      <tr><td><code>argparse</code></td><td>Opsi baris perintah: <code>--mode</code>, <code>--cepat</code>, <code>--senyap</code>.</td></tr>
+    </tbody></table></div>
+
+  <h3>Animasi teks di terminal</h3>
+  <p>Terminal tidak punya "gambar", hanya teks. Namun dengan <b>satu karakter ajaib</b> kita bisa menganimasikannya:</p>
+  <div class="walk" data-walk="py_glitch"></div>
+  <div class="check" data-check="cr"></div>
+
+  <h3>Menjalankan file rusak tanpa ikut rusak</h3>
+  <div class="walk" data-walk="py_run"></div>
+  <div class="check" data-check="logic"></div>
+
+  <h3>Opsi baris perintah</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Opsi</th><th>Skrip</th><th>Fungsi</th></tr></thead>
+    <tbody>
+      <tr><td><code>--mode kuis|bug</code></td><td>quiz_cli.py</td><td>Langsung mulai mode tertentu.</td></tr>
+      <tr><td><code>--soal N</code></td><td>quiz_cli.py</td><td>Atur jumlah soal.</td></tr>
+      <tr><td><code>--cepat</code></td><td>keduanya</td><td>Matikan animasi.</td></tr>
+      <tr><td><code>--senyap</code></td><td>keduanya</td><td>Matikan suara.</td></tr>
+      <tr><td><code>--auto</code></td><td>bug_runner.py</td><td>Jalan sendiri tanpa menunggu Enter.</td></tr>
+    </tbody></table></div>
+
+  <div class="mini-hunt" data-hunt="py-indent"></div>
+  <div class="mini-hunt" data-hunt="py-index"></div>
+  <div class="mini-hunt" data-hunt="py-colon"></div>
+
+  <div class="note try"><b>Coba sendiri: buat bug Python-mu</b>
+    <p>1) Buat <code>python/bug_lab/06_nama_error.py</code> yang sengaja memicu <code>NameError</code> (pakai variabel yang belum dibuat).<br>
+    2) Buat versi benarnya di <code>python/bug_lab/fixed/</code> dengan nama yang sama.<br>
+    3) Tambahkan satu dict ke daftar <code>LAB</code> di <code>bug_runner.py</code>, lalu jalankan <code>python python/bug_runner.py</code>.</p>
+  </div>
+</div>
+</section>
+
+<!-- ============ BAB 10 ============ -->
+<section class="chapter" id="bab-10" data-title="Data dan build.py" data-sum="Satu sumber data, banyak turunan. Cara menambah soal tanpa menyentuh logika.">
+<div class="page">
+  <p class="lead">Perhatikan bahwa soal kuis ada di game web <i>dan</i> game Python, tetapi hanya ditulis sekali. Prinsip ini bernama <b>single source of truth</b> (sumber kebenaran tunggal): ubah di satu tempat, semua versi ikut berubah, dan tidak ada dua salinan yang bisa saling berbeda.</p>
+
+  <div class="walk" data-walk="build"></div>
+
+  <h3>Alurnya</h3>
+  <ol>
+    <li>Edit <code>data/game-data.json</code> (tambah soal, bug, atau lab).</li>
+    <li>Jalankan <code>python tools/build.py</code> di folder utama.</li>
+    <li>Muat ulang game web. Game Python langsung membaca JSON, jadi otomatis ikut.</li>
+  </ol>
+  <div class="note warn"><b>Aturan penulisan JSON</b><p>Kunci dan teks memakai tanda kutip ganda <code>"</code>. Antar-item dipisah koma, tetapi <b>tidak boleh ada koma setelah item terakhir</b>. Kutip di dalam teks ditulis <code>\"</code>. Kalau build gagal, biasanya ada koma berlebih atau kutip yang kurang.</p></div>
+
+  <h3>Pembuat Soal</h3>
+  <p>Isi formulir, salin JSON-nya, dan tempel ke dalam daftar <code>"quiz"</code>. Pilihan jawaban benar dimulai dari <b>0</b> (A = 0, B = 1, C = 2, D = 3).</p>
+  <div class="demo" id="quizmaker">
+    <h4>Pembuat Soal</h4>
+    <div class="qm-grid">
+      <select id="qm-cat" aria-label="Kategori"><option>HTML</option><option>CSS</option><option selected>JavaScript</option><option>Python</option></select>
+      <textarea id="qm-q" rows="2" placeholder="Pertanyaan (pakai `kode` di antara backtick)" aria-label="Pertanyaan"></textarea>
+      <div class="two"><input id="qm-o1" placeholder="Pilihan A" aria-label="Pilihan A"><input id="qm-o2" placeholder="Pilihan B" aria-label="Pilihan B"></div>
+      <div class="two"><input id="qm-o3" placeholder="Pilihan C" aria-label="Pilihan C"><input id="qm-o4" placeholder="Pilihan D" aria-label="Pilihan D"></div>
+      <select id="qm-ans" aria-label="Jawaban benar"><option value="0">Jawaban benar: A (0)</option><option value="1">Jawaban benar: B (1)</option><option value="2">Jawaban benar: C (2)</option><option value="3">Jawaban benar: D (3)</option></select>
+      <textarea id="qm-why" rows="2" placeholder="Penjelasan singkat mengapa jawabannya benar" aria-label="Penjelasan"></textarea>
+    </div>
+    <div class="codeblock" style="margin-top:12px"><div class="cap"><span>hasil JSON</span><button class="copy" id="qm-copy" type="button">Salin JSON</button></div><pre id="qm-out"></pre></div>
+  </div>
+
+  <div class="note idea"><b>Menambah lab dan soal bug</b><p>Soal bug butuh <code>lines</code> (array baris kode), <code>bug</code> (nomor baris, mulai 1), <code>error</code>, <code>why</code>, <code>fix</code>, dan <code>hint</code>. Lab butuh <code>lines</code> berisi objek <code>{ "t": "teks" }</code>; tandai <b>tepat satu</b> baris dengan <code>"fix"</code> berisi versi benarnya. Sisanya (tab baru, file broken.html dan fixed.html) dibuat otomatis oleh <code>build.py</code>.</p></div>
+</div>
+</section>
+
+<!-- ============ BAB 11 ============ -->
+<section class="chapter" id="bab-11" data-title="Tantangan mandiri" data-sum="Dua belas tugas dari pemula sampai mahir. Progresmu tersimpan di browser.">
+<div class="page">
+  <p class="lead">Sekarang giliranmu. Kerjakan berurutan dari yang mudah. Setiap tantangan punya <b>petunjuk</b> yang bisa dibuka jika buntu. Kalau macet lebih dari 20 menit, lakukan lima langkah debugging di Bab 8.</p>
+  <div class="chall-top">
+    <div class="ring" id="ring"><span id="ring-txt">0/12</span></div>
+    <div><b>Progres tantangan</b><div id="ring-sum" style="color:var(--mute);font-size:.95rem"></div></div>
+  </div>
+  <div class="chall-list" id="challenges"></div>
+  <div class="note idea"><b>Cara mengerjakan dengan aman</b><p>Sebelum mengubah file, salin dulu foldernya (misal jadi <code>bug-hunter-latihan</code>). Kalau rusak, kamu punya cadangan. Ubah <b>satu hal</b>, muat ulang, lihat hasilnya. Kalau error, baca pesannya di Console (F12). Itu bukan tanda gagal; itu latihan debugging yang sebenarnya.</p></div>
+</div>
+</section>
+
+<!-- ============ BAB 12 ============ -->
+<section class="chapter" id="bab-12" data-title="Kamus error dan penutup" data-sum="Cari arti pesan error, istilah penting, dan jalur belajar berikutnya.">
+<div class="page">
+  <h3>Kamus pesan error</h3>
+  <p>Ketik sebagian pesan atau nama bahasa untuk menyaring.</p>
+  <div id="errtable"></div>
+
+  <h3>Istilah penting</h3>
+  <dl class="gloss">
+    <div><dt>State</dt><dd>"Ingatan" program: kumpulan nilai yang berubah selama berjalan (skor, nyawa, nomor soal).</dd></div>
+    <div><dt>Render</dt><dd>Menggambar ulang tampilan agar sesuai state terbaru.</dd></div>
+    <div><dt>Event</dt><dd>Peristiwa yang bisa direspons kode: klik, ketikan, waktu habis.</dd></div>
+    <div><dt>DOM</dt><dd>Representasi halaman HTML sebagai pohon objek yang bisa diubah JavaScript.</dd></div>
+    <div><dt>Iframe / sandbox</dt><dd>Halaman kecil di dalam halaman; <i>sandbox</i> membatasi apa yang boleh dilakukan kodenya.</dd></div>
+    <div><dt>Regex</dt><dd>Ekspresi reguler: pola untuk mencari teks (dipakai pewarna kode dan pencari baris error).</dd></div>
+    <div><dt>Traceback</dt><dd>Catatan Python tentang rantai pemanggilan fungsi saat error terjadi.</dd></div>
+    <div><dt>Easing</dt><dd>Kurva percepatan gerakan (cepat lalu melambat) agar terasa alami.</dd></div>
+    <div><dt>Oscillator</dt><dd>Pembangkit gelombang nada di Web Audio API.</dd></div>
+    <div><dt>Amplop (envelope)</dt><dd>Bentuk perubahan volume nada dari waktu ke waktu.</dd></div>
+    <div><dt>Single source of truth</dt><dd>Satu tempat penyimpan data yang jadi rujukan semua bagian program.</dd></div>
+    <div><dt>Magic number</dt><dd>Angka tanpa nama yang tersebar di kode. Sebaiknya dikumpulkan menjadi konfigurasi seperti <code>CONFIG</code>.</dd></div>
+  </dl>
+
+  <h3>Jalur belajar berikutnya</h3>
+  <ol>
+    <li><b>Selesaikan 12 tantangan</b> di Bab 11. Itu portofolio kecil pertamamu.</li>
+    <li><b>Buat game lain</b> dengan pola yang sama (data, state, render, event): kuis bahasa, hafalan, tebak kata.</li>
+    <li><b>Pelajari Git dan GitHub</b> untuk menyimpan riwayat perubahan dan mempublikasikan game gratis (GitHub Pages).</li>
+    <li><b>Dalami JavaScript</b>: <code>fetch</code>, modul (<code>import</code>), dan framework seperti React setelah dasar-dasarnya kuat.</li>
+    <li><b>Dalami Python</b>: baca file, kelas, dan modul <code>unittest</code> untuk menguji kode secara otomatis.</li>
+  </ol>
+
+  <div class="note ok"><b>Penutup</b>
+    <p>Programmer hebat bukan yang tidak pernah bertemu bug, melainkan yang tenang saat menghadapinya: baca error, persempit, ubah satu hal, uji ulang. Kamu sudah punya game untuk melatih hal itu, dan buku ini untuk memahami setiap baris di dalamnya. Selamat berburu bug!</p>
+  </div>
+</div>
+</section>
+
+</main>

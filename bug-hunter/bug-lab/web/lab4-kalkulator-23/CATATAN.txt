@@ -1,0 +1,7 @@
+Lab 4: Kalkulator yang Salah Hitung
+
+Gejala : 2 + 3 menghasilkan 23, bukan 5.
+Coba   : Klik Hitung. Hasil harus 5.
+
+Penyebab & pelajaran:
+Nilai dari input.value selalu berupa TEKS. Jika kedua sisi + adalah teks, JavaScript menyambungnya: '2' + '3' = '23'. Solusinya ubah dulu ke angka dengan Number(). Tidak ada error, jadi bug ini hanya ketahuan kalau kamu menguji hasilnya.

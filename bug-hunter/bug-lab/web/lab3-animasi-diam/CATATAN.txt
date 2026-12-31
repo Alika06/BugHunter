@@ -1,0 +1,7 @@
+Lab 3: Animasi Tidak Jalan
+
+Gejala : Bola oranye seharusnya memantul naik-turun, tetapi diam saja.
+Coba   : Bola harus memantul terus-menerus.
+
+Penyebab & pelajaran:
+Properti animation: lompat memanggil @keyframes lompat, tetapi yang tertulis @keyframes lompt (kurang satu huruf 'a'). Nama harus sama persis. CSS tidak menampilkan error, jadi animasi tampak 'mati'. Cek di DevTools > tab Animations atau baca ulang nama keyframes.

@@ -1,0 +1,7 @@
+Lab 5: Mode Gelap Tidak Berubah
+
+Gejala : Tombol Ganti tema diklik, tetapi halaman tetap terang.
+Coba   : Klik Ganti tema. Latar harus berubah gelap.
+
+Penyebab & pelajaran:
+JavaScript menambahkan class gelp, sedangkan CSS menunggu class gelap. Kode jalan tanpa error, class memang berubah (cek di DevTools > Elements), tetapi tidak ada aturan CSS yang cocok. Salah ketik nama class adalah bug paling sering di dunia web.

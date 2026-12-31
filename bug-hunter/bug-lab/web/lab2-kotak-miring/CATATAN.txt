@@ -1,0 +1,7 @@
+Lab 2: Kotak Tidak di Tengah
+
+Gejala : Kotak hijau harusnya berada di tengah layar biru, tetapi menempel di pojok kiri atas.
+Coba   : Lihat posisi kotak hijau. Setelah diperbaiki ia harus tepat di tengah.
+
+Penyebab & pelajaran:
+justify-content dan align-items hanya bekerja jika parent-nya display: flex (atau grid). Dengan display: block, dua properti itu diabaikan tanpa pesan error. Buka DevTools (F12), pilih elemen .layar, dan lihat panel Styles: propertinya tampak 'abu-abu' karena tidak berlaku.

@@ -1,0 +1,413 @@
+<div class="progress" aria-hidden="true"><i></i></div>
+<button class="menu-btn" type="button" aria-label="Buka daftar isi"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="scrim" hidden></div>
+<aside class="side" aria-label="Daftar isi">
+  <h2>Bug Hunter</h2>
+  <div class="sub">Ebook interaktif</div>
+  <ol id="toc"></ol>
+</aside>
+
+<!-- Sprite serangga (sama dengan yang dipakai game) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bug" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M27 9 21 2M37 9l6-7"/><path d="M18 30 6 24M18 40 5 42M21 51 10 60"/><path d="M46 30l12-6M46 40l13 2M43 51l11 9"/>
+    </g>
+    <ellipse cx="32" cy="38" rx="15" ry="19" fill="currentColor"/><circle cx="32" cy="16" r="9" fill="currentColor"/>
+    <path d="M32 24v32" stroke="var(--bug-mark, #0d1b4c)" stroke-width="2.5"/>
+    <circle cx="25.5" cy="36" r="3" fill="var(--bug-mark, #0d1b4c)"/><circle cx="38.5" cy="45" r="3" fill="var(--bug-mark, #0d1b4c)"/>
+  </symbol>
+</svg>
+<div id="fx" aria-hidden="true"></div>
+
+<!-- ============ SAMPUL ============ -->
+<section class="cover" id="sampul">
+  <svg class="cover-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="color:#ffd23f;--bug-mark:#0d1b4c">
+    <path id="trail" d="M -40 610 C 180 520, 300 700, 520 610 S 900 500, 1240 630" fill="none" stroke="rgba(255,210,63,.45)" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round"/>
+    <g><g transform="rotate(90)"><use href="#bug" x="-26" y="-26" width="52" height="52"/></g>
+      <animateMotion dur="16s" repeatCount="indefinite" rotate="auto"><mpath href="#trail"/></animateMotion></g>
+    <g opacity=".5" style="color:#6fd6ff"><g transform="rotate(90)"><use href="#bug" x="-16" y="-16" width="32" height="32"/></g>
+      <animateMotion dur="24s" begin="-9s" repeatCount="indefinite" rotate="auto"><mpath href="#trail"/></animateMotion></g>
+  </svg>
+  <div class="cover-in">
+    <h1>Bug Hunter</h1>
+    <p class="sub">Ebook interaktif: membuat game debugging dari nol dengan HTML, CSS, JavaScript, dan Python. Lengkap dengan suara dan animasi.</p>
+    <div class="term" data-term="cover"></div>
+    <div class="cta">
+      <a class="btn" href="#bab-1">Mulai membaca</a>
+      <a class="btn ghost" href="#bab-11">Langsung ke tantangan</a>
+    </div>
+  </div>
+  <div class="cover-meta">Gulir untuk membaca. Klik dan coba apa saja.</div>
+</section>
+
+<main>
+
+<!-- ============ BAB 1 ============ -->
+<section class="chapter" id="bab-1" data-title="Mulai dari sini" data-sum="Apa isi paketnya, alat yang kamu butuhkan, dan cara menjalankannya dalam lima menit.">
+<div class="page">
+  <p class="lead">Buku ini menemanimu membaca, menjalankan, lalu mengubah sebuah game buatan sendiri. Game-nya bernama <b>Bug Hunter</b>: pemain berburu <i>bug</i> (kesalahan program) lewat kuis, klik baris kode yang salah, dan memperbaiki proyek mini yang rusak.</p>
+
+  <h3>Yang kamu dapat</h3>
+  <ul>
+    <li><b>Game web</b> (HTML, CSS, JavaScript) dengan tiga mode, <b>suara</b>, dan banyak <b>animasi</b>: maskot serangga, ledakan partikel, layar glitch, banner kombo.</li>
+    <li><b>Game terminal</b> (Python) yang memakai soal yang sama, lengkap dengan animasi teks dan bunyi.</li>
+    <li><b>Bug Runner</b> (Python): lima file rusak yang dijalankan dan ditampilkan errornya dengan animasi.</li>
+    <li><b>Lima proyek web rusak</b> dalam file terpisah untuk latihan memakai DevTools.</li>
+    <li>Ebook ini dan file PowerPoint ringkasannya.</li>
+  </ul>
+
+  <div class="note idea"><b>Cara memakai buku ini</b>
+    <p><b>1. Jalankan</b> dulu gamenya, mainkan 5 menit. <b>2. Baca</b> bab yang menjelaskan logikanya; klik <i>Lanjut</i> pada tiap potongan kode untuk melihat penjelasan baris demi baris. <b>3. Ubah</b> sesuatu dan lihat apa yang terjadi. Belajar coding itu seperti belajar bersepeda: tidak cukup dengan membaca.</p>
+  </div>
+
+  <h3>Alat yang dibutuhkan</h3>
+  <ul>
+    <li><b>Browser modern</b> (Chrome, Edge, atau Firefox).</li>
+    <li><b>Python 3.9 atau lebih baru</b>. Cek dengan mengetik <code>python --version</code> di terminal (di Mac/Linux: <code>python3 --version</code>).</li>
+    <li><b>Editor teks</b>. Disarankan Visual Studio Code (gratis). Notepad juga cukup untuk memulai.</li>
+    <li>Internet hanya dipakai untuk memuat font. Tanpa internet, game tetap jalan dengan font cadangan.</li>
+  </ul>
+
+  <h3>Cara menjalankan</h3>
+  <div class="tabgroup demo">
+    <div class="tabs" role="tablist">
+      <button class="tabbtn" type="button" role="tab">Game web</button>
+      <button class="tabbtn" type="button" role="tab">Game terminal</button>
+      <button class="tabbtn" type="button" role="tab">Bug Runner</button>
+      <button class="tabbtn" type="button" role="tab">Proyek web rusak</button>
+    </div>
+    <div class="tabpane">
+      <p><b>Ekstrak file zip</b> terlebih dahulu (klik kanan, Extract All). Lalu buka folder <code>web</code> dan klik dua kali <code>index.html</code>. Selesai. Tidak perlu server atau instalasi apa pun.</p>
+      <p style="margin-top:.6em">Tekan tombol <b>suara</b> di pojok kanan bawah untuk mengatur efek dan musik latar.</p>
+    </div>
+    <div class="tabpane">
+      <script type="text/plain" data-code data-lang="sh" data-cap="terminal (dari folder utama proyek)">
+# Menu pilihan
+python python/quiz_cli.py
+
+# Langsung mode tertentu
+python python/quiz_cli.py --mode kuis
+python python/quiz_cli.py --mode bug --soal 3
+
+# Tanpa animasi / tanpa suara
+python python/quiz_cli.py --cepat --senyap
+      </script>
+      <p style="margin-top:.6em">Di Mac/Linux ganti <code>python</code> menjadi <code>python3</code>.</p>
+    </div>
+    <div class="tabpane">
+      <script type="text/plain" data-code data-lang="sh" data-cap="terminal">
+python python/bug_runner.py          # tekan Enter untuk lanjut
+python python/bug_runner.py --auto   # jalan sendiri (demo)
+      </script>
+      <p style="margin-top:.6em">Kamu juga bisa menjalankan file rusaknya satu per satu, misalnya <code>python python/bug_lab/03_index_error.py</code>, lalu memperbaikinya sendiri.</p>
+    </div>
+    <div class="tabpane">
+      <p>Buka folder <code>bug-lab/web</code>. Setiap lab punya <code>broken.html</code> dan <code>fixed.html</code>. Buka <code>broken.html</code> di browser, tekan <b>F12</b>, dan berlatih menemukan bugnya dengan DevTools sebelum mengintip <code>fixed.html</code>.</p>
+    </div>
+  </div>
+
+  <h3>Peta folder</h3>
+  <p>Klik nama file untuk melihat tugasnya.</p>
+  <ul class="tree" aria-label="Struktur folder">
+    <li><button class="dir" data-info="Folder utama proyek setelah zip diekstrak.">bug-hunter/</button></li>
+    <li><button class="d1" data-info="Panduan cepat menjalankan semuanya.">README.md</button></li>
+    <li><button class="d1 dir" data-info="Folder data. Satu file berisi semua soal dan lab.">data/</button></li>
+    <li><button class="d2" data-info="**Sumber data tunggal**: 22 soal kuis, 12 soal bug, 5 lab. Dibaca game web (lewat data.js) dan game Python.">game-data.json</button></li>
+    <li><button class="d1 dir" data-info="Game versi browser.">web/</button></li>
+    <li><button class="d2" data-info="**Kerangka**: semua layar (menu, kuis, bug, lab, hasil), maskot, dan tombol suara. Dibahas di Bab 3.">index.html</button></li>
+    <li><button class="d2" data-info="**Tampilan dan animasi**: warna, kertas grid, tombol, glitch, maskot. Dibahas di Bab 4 dan 7.">css/style.css</button></li>
+    <li><button class="d2" data-info="Data game dalam bentuk JavaScript. **Dibuat otomatis** oleh tools/build.py. Jangan diedit manual.">js/data.js</button></li>
+    <li><button class="d2" data-info="**Efek gerak**: partikel, glitch, banner kombo, count-up, maskot. Bab 7.">js/effects.js</button></li>
+    <li><button class="d2" data-info="**Suara**: efek dan musik latar dibuat dengan Web Audio API, tanpa file mp3. Bab 6.">js/sound.js</button></li>
+    <li><button class="d2" data-info="**Otak game**: state, kuis, buru bug, lab, skor. Dibahas di Bab 5 dan 8.">js/game.js</button></li>
+    <li><button class="d1 dir" data-info="Game versi terminal dan Bug Runner.">python/</button></li>
+    <li><button class="d2" data-info="Kuis dan Buru Bug di terminal, dengan animasi teks. Bab 9.">quiz_cli.py</button></li>
+    <li><button class="d2" data-info="Bunyi di terminal (winsound di Windows, bel di sistem lain).">suara.py</button></li>
+    <li><button class="d2" data-info="Menjalankan file rusak dan menampilkan errornya dengan animasi.">bug_runner.py</button></li>
+    <li><button class="d2" data-info="Lima file Python rusak. Subfolder <code>fixed/</code> berisi versi benarnya.">bug_lab/</button></li>
+    <li><button class="d1 dir" data-info="Lima proyek web rusak untuk latihan DevTools.">bug-lab/web/</button></li>
+    <li><button class="d1 dir" data-info="Alat bantu.">tools/</button></li>
+    <li><button class="d2" data-info="Mengubah game-data.json menjadi data.js dan file lab HTML. Bab 10.">build.py</button></li>
+    <li><button class="d1" data-info="Buku ini. Ia memakai kode asli game untuk demo suara dan gerak.">ebook/ebook.html</button></li>
+    <li><button class="d1" data-info="Materi presentasi ringkas.">slides/BugHunter.pptx</button></li>
+  </ul>
+  <div class="tree-info">Klik salah satu nama di atas.</div>
+
+  <div class="note warn"><b>Kalau ada yang tidak jalan</b>
+    <p>Jika layar game kosong, pastikan kamu membuka <code>web/index.html</code> setelah zip <b>diekstrak</b>, bukan dari dalam zip. Jika tidak ada suara, klik dulu halamannya sekali (aturan browser) dan cek tombol suara di pojok.</p>
+  </div>
+</div>
+</section>
+
+<!-- ============ BAB 2 ============ -->
+<section class="chapter" id="bab-2" data-title="Peta cara kerja" data-sum="Bagaimana data, logika, tampilan, suara, dan gerak saling terhubung.">
+<div class="page">
+  <p class="lead">Sebelum masuk ke kode, pahami dulu gambaran besarnya. Bayangkan sebuah restoran: <b>data</b> adalah buku resep, <b>state</b> adalah catatan pesanan yang sedang dikerjakan, <b>render</b> adalah menyajikan piring ke meja, dan <b>event</b> adalah pelanggan yang memanggil pelayan.</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 800 390" role="img" aria-label="Diagram alur data pada Bug Hunter">
+      <defs>
+        <path id="p1" d="M200 59 H310"/><path id="p2" d="M490 59 H600"/><path id="p3" d="M690 88 V170"/>
+        <path id="p4" d="M600 190 H490"/><path id="p5" d="M310 218 H490 "/><path id="p6" d="M200 205 H310"/>
+        <path id="p7" d="M640 240 L520 300"/><path id="p8" d="M710 240 L700 300"/><path id="p9" d="M20 59 H8 V327 H20"/>
+      </defs>
+      <g class="svg-t" font-size="16" text-anchor="middle">
+        <rect class="flow-box" x="20" y="30" width="180" height="58" rx="12"/><text x="110" y="56">game-data.json</text><text class="svg-s" x="110" y="76" font-size="12">sumber data tunggal</text>
+        <rect class="flow-box dark" x="310" y="30" width="180" height="58" rx="12"/><text x="400" y="56" fill="#fff">tools/build.py</text><text class="svg-s" x="400" y="76" font-size="12" fill="#a7b9ee">pabrik kecil</text>
+        <rect class="flow-box" x="600" y="30" width="180" height="58" rx="12"/><text x="690" y="56">web/js/data.js</text><text class="svg-s" x="690" y="76" font-size="12">GAME_DATA</text>
+        <rect class="flow-box" x="20" y="170" width="180" height="70" rx="12"/><text x="110" y="200">Pemain</text><text class="svg-s" x="110" y="222" font-size="12">klik &amp; mengetik</text>
+        <rect class="flow-box" x="310" y="170" width="180" height="70" rx="12"/><text x="400" y="200">index.html + CSS</text><text class="svg-s" x="400" y="222" font-size="12">tampilan (DOM)</text>
+        <rect class="flow-box dark" x="600" y="170" width="180" height="70" rx="12"/><text x="690" y="200" fill="#fff">game.js</text><text class="svg-s" x="690" y="222" font-size="12" fill="#a7b9ee">state + logika</text>
+        <rect class="flow-box" x="20" y="300" width="180" height="54" rx="12"/><text x="110" y="324">quiz_cli.py</text><text class="svg-s" x="110" y="343" font-size="12">versi Python</text>
+        <rect class="flow-box" x="430" y="300" width="160" height="54" rx="12"/><text x="510" y="324">effects.js</text><text class="svg-s" x="510" y="343" font-size="12">gerak</text>
+        <rect class="flow-box" x="620" y="300" width="160" height="54" rx="12"/><text x="700" y="324">sound.js</text><text class="svg-s" x="700" y="343" font-size="12">suara</text>
+      </g>
+      <g class="flow-line"><use href="#p1"/><use href="#p2"/><use href="#p3"/><use href="#p4"/><use href="#p5"/><use href="#p6"/><use href="#p7"/><use href="#p8"/><use href="#p9"/></g>
+      <g class="svg-s" font-size="12"><text x="405" y="184" text-anchor="middle" opacity="0"> </text><text x="545" y="184" text-anchor="middle">render</text><text x="545" y="234" text-anchor="middle">event</text></g>
+      <g fill="#ffd23f" stroke="#0d1b4c" stroke-width="2">
+        <circle r="6"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+        <circle r="6"><animateMotion dur="2.2s" begin="1s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+        <circle r="6"><animateMotion dur="1.8s" begin="1.6s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+        <circle r="6"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+        <circle r="6"><animateMotion dur="1.6s" begin=".6s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+        <circle r="6"><animateMotion dur="1.4s" begin=".3s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
+        <circle r="6"><animateMotion dur="1.5s" begin=".9s" repeatCount="indefinite"><mpath href="#p7"/></animateMotion></circle>
+        <circle r="6"><animateMotion dur="1.3s" begin=".2s" repeatCount="indefinite"><mpath href="#p8"/></animateMotion></circle>
+        <circle r="6"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#p9"/></animateMotion></circle>
+      </g>
+    </svg>
+    <figcaption>Titik kuning adalah data dan perintah yang mengalir. <b>build.py</b> mengubah JSON menjadi data.js. <b>game.js</b> memegang state, memperbarui HTML, dan memanggil efek gerak dan suara. Game Python membaca JSON yang sama.</figcaption>
+  </figure>
+
+  <h3>Tiga langkah yang terus berulang</h3>
+  <p>Hampir semua game dan aplikasi web bekerja dengan pola yang sama:</p>
+  <ol>
+    <li><b>Event</b>: sesuatu terjadi (pemain mengklik jawaban, waktu habis).</li>
+    <li><b>Update state</b>: kode mengubah "ingatan" (skor bertambah, nyawa berkurang).</li>
+    <li><b>Render</b>: tampilan digambar ulang sesuai ingatan terbaru (angka skor, ikon nyawa, warna tombol).</li>
+  </ol>
+  <p>Kalau kamu bisa menunjuk ketiganya di sebuah fungsi, kamu sudah memahami fungsi itu. Bab 5 memakai pola ini berulang kali.</p>
+
+  <h3>Peta file dan tugasnya</h3>
+  <div class="tablewrap"><table class="mapt">
+    <thead><tr><th>File</th><th>Tugas</th><th>Bab</th></tr></thead>
+    <tbody>
+      <tr><td><code>index.html</code></td><td>Kerangka semua layar</td><td>3</td></tr>
+      <tr><td><code>style.css</code></td><td>Warna, tata letak, animasi CSS</td><td>4, 7</td></tr>
+      <tr><td><code>game.js</code></td><td>State, aturan skor, kuis, buru bug, lab</td><td>5, 8</td></tr>
+      <tr><td><code>sound.js</code></td><td>Efek suara dan musik dari rumus</td><td>6</td></tr>
+      <tr><td><code>effects.js</code></td><td>Partikel, glitch, maskot, count-up</td><td>7</td></tr>
+      <tr><td><code>quiz_cli.py</code>, <code>bug_runner.py</code></td><td>Versi terminal dan animasi error Python</td><td>9</td></tr>
+      <tr><td><code>game-data.json</code>, <code>build.py</code></td><td>Data dan pembuat turunannya</td><td>10</td></tr>
+    </tbody></table></div>
+
+  <h3>Urutan pemuatan itu penting</h3>
+  <p>Di bagian bawah <code>index.html</code> ada tiga baris <code>&lt;script&gt;</code> yang dibaca dari atas ke bawah:</p>
+  <script type="text/plain" data-code data-lang="html" data-cap="web/index.html (bagian akhir)">
+<script src="js/data.js"><\/script>
+<script src="js/effects.js"><\/script>
+<script src="js/sound.js"><\/script>
+<script src="js/game.js"><\/script>
+  </script>
+  <p><code>game.js</code> memakai <code>GAME_DATA</code>, <code>shake()</code>, dan <code>Sound</code> yang didefinisikan di file sebelumnya. Kalau urutannya dibalik, browser akan berkata: <code>GAME_DATA is not defined</code>.</p>
+  <div class="check" data-check="script"></div>
+</div>
+</section>
+
+<!-- ============ BAB 3 ============ -->
+<section class="chapter" id="bab-3" data-title="HTML: kerangka halaman" data-sum="Satu layar, satu section. HTML hanya menyusun struktur; isinya diisi JavaScript.">
+<div class="page">
+  <p class="lead">Bayangkan tiga lapisan: <b>HTML</b> adalah tulang (struktur), <b>CSS</b> adalah kulit dan pakaian (tampilan), <b>JavaScript</b> adalah otot (gerak dan logika). Bab ini membahas tulangnya.</p>
+
+  <p>Game ini punya lima layar: menu, kuis, buru bug, lab, dan hasil. Setiap layar adalah satu <code>&lt;section&gt;</code>. Hanya satu yang terlihat pada satu waktu; sisanya diberi atribut <code>hidden</code>.</p>
+
+  <div class="walk" data-walk="html_quiz"></div>
+
+  <h3>Atribut yang dipakai game</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Atribut</th><th>Fungsi</th><th>Contoh di game</th></tr></thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>Nama unik satu elemen, dipakai JavaScript untuk mencarinya.</td><td><code>id="quiz-q"</code> berisi teks pertanyaan.</td></tr>
+      <tr><td><code>class</code></td><td>Label gaya yang bisa dipakai banyak elemen.</td><td><code>class="btn"</code> untuk semua tombol kuning.</td></tr>
+      <tr><td><code>data-*</code></td><td>Menyimpan catatan bebas pada elemen.</td><td><code>data-screen="quiz"</code>, <code>data-mood="cheer"</code>.</td></tr>
+      <tr><td><code>hidden</code></td><td>Menyembunyikan elemen.</td><td>Layar yang tidak aktif.</td></tr>
+      <tr><td><code>aria-*</code></td><td>Informasi untuk pembaca layar (aksesibilitas).</td><td><code>aria-live</code>, <code>aria-pressed</code>.</td></tr>
+    </tbody></table></div>
+  <div class="check" data-check="hidden"></div>
+
+  <h3>Sprite SVG: gambar sekali, pakai berkali-kali</h3>
+  <p>Serangga di judul, maskot, dan yang merayap di dasar layar adalah <b>satu gambar</b> yang sama. Caranya, gambar didefinisikan sekali sebagai <code>&lt;symbol&gt;</code>, lalu dipanggil dengan <code>&lt;use&gt;</code>.</p>
+  <script type="text/plain" data-code data-lang="html" data-cap="web/index.html (disederhanakan)">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bug" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="38" rx="15" ry="19" fill="currentColor"/>
+    <circle cx="32" cy="16" r="9" fill="currentColor"/>
+    ...
+  </symbol>
+</svg>
+
+<!-- dipakai di mana saja: -->
+<svg class="crawler"><use href="#bug"/></svg>
+  </script>
+  <p><code>fill="currentColor"</code> membuat serangga mengikuti warna teks di sekitarnya. Karena itu satu gambar bisa berwarna kuning di judul, hijau saat maskot senang, dan merah saat terluka. Cukup mengubah properti <code>color</code> di CSS.</p>
+
+  <h3>Aksesibilitas sejak awal</h3>
+  <div class="walk" data-walk="html_audio"></div>
+
+  <div class="mini-hunt" data-hunt="html-tag"></div>
+  <div class="mini-hunt" data-hunt="html-quote"></div>
+
+  <div class="note try"><b>Coba sendiri</b>
+    <p>1) Buka <code>web/index.html</code> di editor, ubah teks <code>Bug Hunter</code> di dalam <code>&lt;h1&gt;</code>, simpan, dan muat ulang browser.<br>
+    2) Hapus kata <code>hidden</code> dari <code>&lt;section data-screen="quiz"&gt;</code>. Apa yang terjadi di menu? (Jawabannya menjelaskan kenapa <code>hidden</code> ada.)<br>
+    3) Ubah teks pada kartu mode "Kuis IT" menjadi "20 soal". Apakah game sungguh memberi 20 soal? Kenapa tidak? (Petunjuk: lihat <code>CONFIG</code> di Bab 5.)</p>
+  </div>
+</div>
+</section>
+
+<!-- ============ BAB 4 ============ -->
+<section class="chapter" id="bab-4" data-title="CSS: tampilan dan tombol" data-sum="Variabel warna, kertas grid, tombol yang terasa bisa ditekan, dan efek glitch.">
+<div class="page">
+  <p class="lead">CSS mengubah kerangka polos menjadi tampilan. Tiga ide dasar dipakai di seluruh game: <b>variabel</b>, <b>lapisan latar</b>, dan <b>keadaan</b> (hover, active, disabled).</p>
+
+  <h3>Variabel CSS: ubah satu, berubah semua</h3>
+  <script type="text/plain" data-code data-lang="css" data-cap="web/css/style.css (disederhanakan)">
+:root {
+  --ink: #0d1b4c;   /* biru cetak biru (latar) */
+  --sun: #ffd23f;   /* penanda / tombol utama */
+  --err: #ff6b6b;
+  --ok: #4be3a3;
+}
+.btn   { background: var(--sun); color: var(--ink); }
+.chip  { background: var(--sun); }
+.hud b { color: var(--paper); }
+  </script>
+  <p>Semua warna di game dipanggil lewat <code>var(--nama)</code>. Ingin tema hijau? Ganti satu baris <code>--sun</code>, dan tombol, chip, serta penanda ikut berubah. Coba tantangan pertama di Bab 11.</p>
+
+  <h3>Kertas grid dari gradien</h3>
+  <p>Latar "cetak biru" tidak memakai gambar. Ia adalah empat <code>linear-gradient</code> tipis yang ditumpuk: dua garis besar (96 px) dan dua garis kecil (24 px). Geser slider untuk melihat efeknya, lalu tekan tombolnya.</p>
+  <div class="demo" id="csslab">
+    <h4>Bengkel CSS</h4>
+    <div class="hint">Nilai yang kamu atur di sini adalah nilai yang sama yang dipakai di style.css.</div>
+    <div class="stage"><button class="btn" type="button">Tombol yang bisa ditekan</button></div>
+    <div class="controls">
+      <label>Jarak grid <input type="range" id="cl-size" min="16" max="80" value="32"></label>
+      <label>Kekuatan garis <input type="range" id="cl-alpha" min="0" max="40" value="10"></label>
+      <label>Kebulatan <input type="range" id="cl-radius" min="0" max="30" value="12"></label>
+      <label>Ketebalan tombol <input type="range" id="cl-depth" min="0" max="10" value="4"></label>
+    </div>
+    <div class="readout" id="cl-out"></div>
+  </div>
+
+  <h3>Tombol yang terasa bisa ditekan</h3>
+  <div class="walk" data-walk="css_btn"></div>
+  <p>Tekan dan tahan tombol di bengkel di atas. Bayangan keras tanpa blur (<code>0 4px 0</code>) terlihat sebagai ketebalan, dan saat <code>:active</code> tombol turun sebesar ketebalan itu. Detail kecil seperti ini yang membuat game terasa "hidup".</p>
+
+  <h3>Bug nyata dari pembuatan game ini</h3>
+  <div class="walk" data-walk="css_hidden"></div>
+  <div class="note warn"><b>Pelajaran</b><p>Bug tidak selalu berasal dari kode yang salah. Kadang dua aturan yang masing-masing benar bertabrakan. Saat sesuatu "aneh", gunakan Inspect di DevTools untuk melihat aturan mana yang menang.</p></div>
+
+  <h3>Efek glitch: layar yang "rusak"</h3>
+  <div class="walk" data-walk="css_glitch"></div>
+  <div class="demo" id="glitchlab">
+    <h4>Coba efek glitch</h4>
+    <div class="hint">Efek yang sama dipakai game saat kamu menjawab salah.</div>
+    <div class="stage"><div class="gl-target m-target">Uncaught TypeError</div></div>
+    <div class="controls"><button class="chip-btn" id="gl-go" type="button">Picu error</button></div>
+  </div>
+
+  <h3>Tata letak yang menyesuaikan diri</h3>
+  <script type="text/plain" data-code data-lang="css" data-cap="web/css/style.css">
+.modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  </script>
+  <p>Satu baris ini membuat tiga kartu mode menjadi tiga kolom di layar lebar, dua kolom di tablet, dan satu kolom di HP, <b>tanpa media query</b>. Artinya: "buat kolom sebanyak yang muat, minimal 250 px, bagi rata sisanya".</p>
+
+  <div class="mini-hunt" data-hunt="css-semicolon"></div>
+  <div class="mini-hunt" data-hunt="css-typo"></div>
+</div>
+</section>
+
+<!-- ============ BAB 5 ============ -->
+<section class="chapter" id="bab-5" data-title="JavaScript: otak game" data-sum="Data, state, render, dan event. Mengikuti satu jawaban dari klik sampai skor berubah.">
+<div class="page">
+  <p class="lead">Di sinilah logika game hidup. Kita akan mengikuti <b>satu klik jawaban</b> dari awal sampai akhir. Gunakan tombol <i>Lanjut</i> pada tiap potongan kode; potongannya diambil langsung dari <code>game.js</code>.</p>
+
+  <h3>1. Data: bahan mentah game</h3>
+  <p>Soal tidak ditulis di dalam logika. Ia tersimpan sebagai data berstruktur, sehingga menambah soal tidak menyentuh kode:</p>
+  <script type="text/plain" data-code data-lang="js" data-cap="data/game-data.json (satu soal kuis dan satu soal bug)">
+{
+  "cat": "JavaScript",
+  "q": "Hasil dari `5 === '5'` adalah…",
+  "opts": ["`true`", "`false`", "Error", "`undefined`"],
+  "ans": 1,
+  "why": "`===` membandingkan nilai DAN tipe..."
+}
+
+{
+  "id": "js-typo", "lang": "js",
+  "title": "Panjang array yang hilang",
+  "lines": ["const data = [1, 2, 3];", "console.log(data.lenght);"],
+  "bug": 2,
+  "error": "Console: undefined",
+  "fix": "console.log(data.length);"
+}
+  </script>
+  <p><code>ans</code> dan <code>bug</code> adalah <i>nomor</i>: <code>ans</code> mulai dari 0 (indeks array), sedangkan <code>bug</code> mulai dari 1 (nomor baris yang dilihat manusia). Perbedaan mulai-dari-0 dan mulai-dari-1 adalah sumber bug klasik.</p>
+
+  <h3>2. Aturan main dan ingatan</h3>
+  <div class="walk" data-walk="config"></div>
+  <div class="walk" data-walk="state"></div>
+
+  <h3>3. Berpindah layar dan memulai game</h3>
+  <div class="walk" data-walk="show"></div>
+  <div class="walk" data-walk="startgame"></div>
+
+  <h3>4. Menampilkan soal</h3>
+  <div class="walk" data-walk="render_q"></div>
+
+  <h3>5. Memproses jawaban</h3>
+  <div class="walk" data-walk="answer_q"></div>
+  <div class="check" data-check="locked"></div>
+
+  <h3>6. Hitung mundur yang akurat</h3>
+  <div class="walk" data-walk="timer"></div>
+
+  <h3>7. Menilai: skor, kombo, dan nyawa</h3>
+  <div class="walk" data-walk="judge"></div>
+  <div class="demo" id="scorecalc">
+    <h4>Hitung sendiri skornya</h4>
+    <div class="hint">Geser slider dan lihat rumus di <code>judge()</code> bekerja.</div>
+    <div class="controls">
+      <label>Sisa waktu <input type="range" id="sc-time" min="0" max="20" value="10"> <b id="sc-time-v"></b></label>
+      <label>Kombo <input type="range" id="sc-combo" min="1" max="10" value="4"> <b id="sc-combo-v"></b></label>
+      <label><input type="checkbox" id="sc-hint"> pakai petunjuk</label>
+    </div>
+    <div class="readout" id="sc-out"></div>
+    <div style="display:flex;align-items:baseline;gap:12px;margin-top:12px"><span class="sc-total" id="sc-total">0</span><span>poin</span></div>
+    <div class="sc-bar" id="sc-bar" title="biru: dasar, cyan: waktu, kuning: kombo"></div>
+  </div>
+  <div class="check" data-check="score"></div>
+
+  <h3>8. Mode Buru Bug</h3>
+  <p>Mode ini memakai pola yang sama dengan kuis. Bedanya, pemain mengklik <b>baris kode</b>, bukan tombol pilihan.</p>
+  <div class="walk" data-walk="pickline"></div>
+
+  <h3>9. Pewarna kode buatan sendiri</h3>
+  <p>Potongan kode di game (dan di buku ini) diwarnai oleh fungsi <code>highlight()</code> sepanjang 15 baris, tanpa library apa pun. Rahasianya adalah <b>ekspresi reguler (regex)</b>.</p>
+  <div class="walk" data-walk="highlight"></div>
+  <div class="demo" id="hl-demo">
+    <h4>Coba pewarnanya</h4>
+    <div class="hint">Ketik kode apa saja dan pilih bahasanya. Fungsi yang berjalan adalah <code>highlight()</code> asli dari game.</div>
+    <div class="controls" style="flex-direction:column;align-items:stretch">
+      <label>Bahasa <select><option value="js">JavaScript</option><option value="py">Python</option><option value="html">HTML</option><option value="css">CSS</option></select></label>
+      <textarea rows="4" spellcheck="false" aria-label="Kode"></textarea>
+    </div>
+    <div class="codeblock" style="margin-top:12px"><pre id="hl-out"></pre></div>
+  </div>
+
+  <div class="mini-hunt" data-hunt="js-nan"></div>
+  <div class="mini-hunt" data-hunt="js-assign"></div>
+  <div class="mini-hunt" data-hunt="js-loop"></div>
+</div>
+</section>

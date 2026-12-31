@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Lab 1 - Tombol Mati</title>
+</head>
+<body>
+  <h2>Skor: <span id="skor">0</span></h2>
+  <button id="btn-tambah">+1 Poin</button>
+
+  <script>
+    let skor = 0;
+    const tombol = document.getElementById("tambah");
+    tombol.addEventListener("click", () => {
+      skor++;
+      document.getElementById("skor").textContent = skor;
+    });
+  </script>
+</body>
+</html>

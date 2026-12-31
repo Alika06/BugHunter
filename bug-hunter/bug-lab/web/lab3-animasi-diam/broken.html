@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Lab 3 - Animasi Tidak Jalan</title>
+  <style>
+    body { margin: 0; background: #0f172a; }
+    .bola {
+      width: 60px;
+      height: 60px;
+      margin: 110px auto 0;
+      border-radius: 50%;
+      background: #f97316;
+      animation: lompat 0.7s infinite alternate ease-in;
+    }
+    @keyframes lompt {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-90px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bola"></div>
+</body>
+</html>
